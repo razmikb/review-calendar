@@ -9,7 +9,7 @@
   function season() { return state.mode === 'season'; }
   var app = document.getElementById('app');
   var measure = R.measurer();
-  var ui = { status: '' };
+  var ui = { status: '', map: false };
 
   function fresh() {
     var tt = {};
@@ -378,6 +378,7 @@
     else if (a === 'print') { doPrint(el.getAttribute('data-what')); return; }
     else if (a === 'png') { savePng(el.getAttribute('data-what')); return; }
     else if (a === 'share') { sharePng(el.getAttribute('data-what')); return; }
+    else if (a === 'showmap') { ui.map = !ui.map; render(); return; }
     else return;
     ui.status = '';
     save(); render();
@@ -394,6 +395,9 @@
     season: season, buildSeason: function () { return S.buildSeason(state); }, stopName: stopName, left: left, testLabel: testLabel,
     topicText: topicText, chosen: chosen, defaultMilestones: defaultMilestones, suggestDates: suggestDates, missing: missing,
     addExamSubject: addExamSubject, removeExamSubject: removeExamSubject, newMilestone: newMilestone,
+    // The season map on the page: the same SVG page as print and PNG, redrawn with every change.
+    mapShown: function () { return ui.map; },
+    mapSvg: function () { return R.toSVG(R.layoutSeason(seasonOpts(false), measure)); },
     reset: function () {
       var lang = state.lang, mode = state.mode;
       state = fresh(); state.lang = lang; state.mode = mode;

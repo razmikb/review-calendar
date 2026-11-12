@@ -251,6 +251,9 @@ window.STRINGS = {
     printStart: 'Start',
     printOnExam: 'ON EXAM',
     mapExportHeading: 'Save the season map',
+    mapShow: 'Show the map',
+    mapHide: 'Hide the map',
+    mapAlt: 'Season map: the same page you print or save as an image.',
 
     // Step 7: period calendar
     stepPeriod: 'Period calendar',
@@ -642,6 +645,9 @@ window.STRINGS = {
     printSeasonTitle: 'ჩემი საგამოცდო სეზონი',
     printStart: 'დაწყება',
     mapExportHeading: 'სეზონის რუკის შენახვა',
+    mapShow: 'რუკის ნახვა',
+    mapHide: 'რუკის დამალვა',
+    mapAlt: 'სეზონის რუკა: იგივე გვერდი, რასაც ბეჭდავთ ან სურათად ინახავთ.',
     periodRange: '{from} – {to}, {stop}-მდე',
     periodRangeAfter: '{from} – {to}: {stop}-მდე ({date}), პლუს მომდევნო დღე შეცდომების გასაანალიზებლად.',
     periodPages: 'დაიბეჭდება როგორც {n} A4 გვერდი, გვერდზე 2 კვირა.',

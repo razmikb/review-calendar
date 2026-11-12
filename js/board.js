@@ -196,9 +196,12 @@
     var exp = sea
       ? A.exportPanel('exportHeading', 'cal', A.pageCount(plan),
         '<h3>' + esc(t('mapExportHeading')) + '</h3>' +
-        '<div class="row"><button type="button" class="btn" data-action="print" data-what="map">' + esc(t('print')) + '</button>' +
+        '<div class="row"><button type="button" class="btn" data-action="showmap" aria-expanded="' + A.mapShown() + '" aria-controls="map-view">' +
+        esc(t(A.mapShown() ? 'mapHide' : 'mapShow')) + '</button>' +
+        '<button type="button" class="btn" data-action="print" data-what="map">' + esc(t('print')) + '</button>' +
         '<button type="button" class="btn" data-action="png" data-what="map">' + esc(t('saveImage')) + '</button>' +
-        (navigator.share ? '<button type="button" class="btn" data-action="share" data-what="map">' + esc(t('shareImage')) + '</button>' : '') + '</div>' + resetRow)
+        (navigator.share ? '<button type="button" class="btn" data-action="share" data-what="map">' + esc(t('shareImage')) + '</button>' : '') + '</div>' +
+        (A.mapShown() ? '<div class="map-view" id="map-view" role="img" aria-label="' + esc(t('mapAlt')) + '">' + A.mapSvg() + '</div>' : '') + resetRow)
       : A.exportPanel('exportHeading', 'cal', 1,
         '<h3>' + esc(t('blankHeading')) + '</h3><p class="muted small">' + esc(t('blankBody')) + '</p>' +
         '<div class="row"><button type="button" class="btn" data-action="print" data-what="blank">' + esc(t('printBlank')) + '</button>' +
