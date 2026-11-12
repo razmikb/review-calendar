@@ -173,7 +173,8 @@
       '<span><i class="lg-cls"></i>' + esc(t('legendClass')) + '</span>' +
       '<span><i class="lg-ses"></i>' + esc(t('legendReview')) + '</span>' +
       '<span><i class="lg-prep"></i>' + esc(t('legendPrep')) + '</span>' +
-      (sea ? '<span><i class="lg-practice"></i>' + esc(t('legendPractice')) + '</span><span><i class="lg-cum"></i>' + esc(t('legendCum')) + '</span>' : '') +
+      (sea ? '<span><i class="lg-practice"></i>' + esc(t('legendPractice')) + '</span><span><i class="lg-cum"></i>' + esc(t('legendCum')) + '</span>' +
+        '<span><i class="lg-sorterr"></i>' + esc(t('legendSortErr')) + '</span>' : '') +
       '<span><i class="lg-test"></i>' + esc(t(sea ? 'legendExam' : 'legendTest')) + '</span>' +
       '<span><i class="lg-off"></i>' + esc(t('dayOff')) + '</span></div>' +
       '<p class="b-method">' + esc(t('legendRule')) + '</p>';
@@ -259,7 +260,7 @@
   function sessionChip(b, isNew) {
     var done = !!st().done[b.id];
     var k0 = kind0(b);
-    return '<button type="button" class="chip ses' + (isPrep(b) ? ' prep' : k0 === 'PT' ? ' practice' : k0 === 'CUM' ? ' cum' : '') +
+    return '<button type="button" class="chip ses' + (isPrep(b) ? ' prep' : k0 === 'PT' ? ' practice' : k0 === 'CUM' ? ' cum' : k0 === 'SE' ? ' sorterr' : '') +
       (lockKey(b) ? ' locked' : '') + (b.moved ? ' moved' : '') + (done ? ' is-done' : '') + (isNew ? ' pop' : '') +
       '" data-drag="session" data-id="' + esc(b.id) + '"><span class="tick" aria-hidden="true">' + (done ? '✓' : '') + '</span><span class="tx">' + esc(b.subject) +
       '<small>' + esc(shortLabel(b)) + '</small></span>' + (done ? '<span class="sr">' + esc(t('bDone')) + '</span>' : '') + '</button>';

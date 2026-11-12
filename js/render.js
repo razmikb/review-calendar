@@ -18,8 +18,10 @@
     prep: { stroke: '#e07b00', fill: '#fff2dd', text: INK },
     test: { fill: '#c62828', text: WHITE },
     practice: { stroke: '#8e24aa', fill: '#f6e8fa', text: INK },
-    cum: { stroke: '#6d4c41', fill: '#f5efe9', text: INK }
+    cum: { stroke: '#6d4c41', fill: '#f5efe9', text: INK },
+    sortErr: { stroke: '#00796b', fill: '#e0f2f1', text: INK }
   };
+  var BAR = 6;   // sort errors: thick bar on the left edge, so the box stands out in black-and-white too
 
   // Drawing helpers shared by every printable page: they append to one list of operations.
   function painter(measure, t) {
@@ -201,15 +203,17 @@
           rect(x, y, iw, h, { stroke: C.cls.stroke, sw: 1.2, dash: [4, 3], fill: C.cls.fill, r: 2 });
           fill = C.cls.text;
         } else {
-          // heavy = test prep / practice test, dotted = old topics, solid = every other review
-          var c = it.practice ? C.practice : it.cum ? C.cum : it.prep ? C.prep : C.review;
+          // heavy = test prep / practice test, dotted = old topics, left bar = sort errors, solid = every other review
+          var c = it.practice ? C.practice : it.cum ? C.cum : it.sortErr ? C.sortErr : it.prep ? C.prep : C.review;
           var heavy = it.prep || it.practice;
           var st = { stroke: c.stroke, sw: heavy ? 3 : it.cum ? 2 : 1.5, fill: c.fill, r: 2 };
           if (it.cum) st.dash = [1.5, 3];
           rect(x, y, iw, h, st);
+          var bar = it.sortErr ? BAR : 0;
+          if (bar) rect(x, y, bar, h, { fill: c.stroke, r: 2 });
           var tb = ih - 8;
-          rect(x + 5, y + 4, tb, tb, { stroke: INK, sw: 1.2, fill: WHITE });
-          tx = x + 10 + tb; fill = c.text;
+          rect(x + 5 + bar, y + 4, tb, tb, { stroke: INK, sw: 1.2, fill: WHITE });
+          tx = x + 10 + tb + bar; fill = c.text;
         }
         row.lines.forEach(function (ln, i) { text(tx, y + ih - 5 - (itemSize - size) + i * lay.lh, ln, { size: size, bold: b, fill: fill }); });
         y += h + gapY;
@@ -223,7 +227,7 @@
       var k = b.parts[0].kind;
       if (k === 'PT') return { type: 'box', practice: true, label: t('printPracticeTest') + ': ' + b.subject };
       if (k === 'FX') return { type: 'box', label: t('printFixErrors') + ': ' + b.subject };
-      if (k === 'SE') return { type: 'box', label: t('printSortErrors') + ': ' + b.subject };
+      if (k === 'SE') return { type: 'box', sortErr: true, label: t('printSortErrors') + ': ' + b.subject };
       if (k === 'CUM') return { type: 'box', cum: true, label: b.subject + ': ' + t('printOldTopics') };
       var prep = b.parts.some(function (p) { return p.kind === 'P'; });
       var bits = [], ids = [];
@@ -249,6 +253,11 @@
       if (kind === 'prep') { rect(lx2, ly, sw, 18, { stroke: C.prep.stroke, sw: 3, fill: C.prep.fill, r: 2 }); rect(lx2 + 5, ly + 4, 10, 10, { stroke: INK, sw: 1.2, fill: WHITE }); }
       if (kind === 'practice') { rect(lx2, ly, sw, 18, { stroke: C.practice.stroke, sw: 3, fill: C.practice.fill, r: 2 }); rect(lx2 + 5, ly + 4, 10, 10, { stroke: INK, sw: 1.2, fill: WHITE }); }
       if (kind === 'cum') { rect(lx2, ly, sw, 18, { stroke: C.cum.stroke, sw: 2, dash: [1.5, 3], fill: C.cum.fill, r: 2 }); rect(lx2 + 5, ly + 4, 10, 10, { stroke: INK, sw: 1.2, fill: WHITE }); }
+      if (kind === 'sortErr') {
+        rect(lx2, ly, sw, 18, { stroke: C.sortErr.stroke, sw: 1.5, fill: C.sortErr.fill, r: 2 });
+        rect(lx2, ly, BAR, 18, { fill: C.sortErr.stroke, r: 2 });
+        rect(lx2 + 5 + BAR, ly + 4, 10, 10, { stroke: INK, sw: 1.2, fill: WHITE });
+      }
       if (kind === 'test') rect(lx2, ly, sw, 18, { fill: C.test.fill, r: 2 });
       text(lx2 + sw + 8, ly + 14, label, { size: 14 });
       lx2 += sw + 8 + measure(label, 14, false) + (o.season ? 22 : 30);
@@ -260,6 +269,7 @@
       // Mock exams get no practice test: show it in the legend only when the calendar has one.
       if (plan.days.some(function (d) { return d.boxes.some(function (b) { return b.parts[0].kind === 'PT'; }); })) legendItem('practice', t('legendPractice'));
       legendItem('cum', t('legendCum'));
+      if (plan.days.some(function (d) { return d.boxes.some(function (b) { return b.parts[0].kind === 'SE'; }); })) legendItem('sortErr', t('legendSortErr'));
     }
     legendItem('test', t(o.season ? 'legendExam' : 'legendTest'));
     text(M, ly + 44, t('legendRule'), { size: 16, bold: true, maxW: W - 2 * M });

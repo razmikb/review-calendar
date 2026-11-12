@@ -40,6 +40,7 @@
   /* 2-week calendar screen: same colours as the printed calendar */
   --ses: #2e7d32; --ses-soft: #e7f3e8; --prep: #c96a00; --prep-soft: #fdf1e1; --exam: #c62828; --exam-ink: #ffffff;
   --practice: #8e24aa; --practice-soft: #f6e8fa; --cum: #6d4c41; --cum-soft: #f5efe9;
+  --sorterr: #00796b; --sorterr-soft: #e0f2f1;
   --line-strong: #9aa3b2; --off: #e9ecf1; --out: #eceff3; --scrim: rgba(24, 32, 46, .42); --shadow: 0 10px 30px rgba(24, 32, 46, .2);
   --font: "Noto Sans Georgian", "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --radius: 10px;
@@ -52,6 +53,7 @@
     --test: #e7ebf2; --test-ink: #11151c;
     --ses: #74c378; --ses-soft: #16301a; --prep: #f0a443; --prep-soft: #3a2810; --exam: #e05252; --exam-ink: #ffffff;
     --practice: #ce93d8; --practice-soft: #34203a; --cum: #c8a99a; --cum-soft: #2e2522;
+    --sorterr: #4db6ac; --sorterr-soft: #12302d;
     --line-strong: #4a556a; --off: #222936; --out: #151a22; --scrim: rgba(0, 0, 0, .6); --shadow: 0 10px 30px rgba(0, 0, 0, .55);
     color-scheme: dark;
   }
@@ -62,6 +64,7 @@
   --test: #e7ebf2; --test-ink: #11151c;
   --ses: #74c378; --ses-soft: #16301a; --prep: #f0a443; --prep-soft: #3a2810; --exam: #e05252; --exam-ink: #ffffff;
   --practice: #ce93d8; --practice-soft: #34203a; --cum: #c8a99a; --cum-soft: #2e2522;
+  --sorterr: #4db6ac; --sorterr-soft: #12302d;
   --line-strong: #4a556a; --off: #222936; --out: #151a22; --scrim: rgba(0, 0, 0, .6); --shadow: 0 10px 30px rgba(0, 0, 0, .55);
   color-scheme: dark;
 }
@@ -345,6 +348,7 @@ details.why p { margin-top: 6px; font-size: 0.9rem; color: var(--muted); }
 .board .chip.ses.prep { border-color: var(--prep); background: var(--prep-soft); border-width: 2.5px; }
 .board .chip.ses.practice { border-color: var(--practice); background: var(--practice-soft); border-width: 2.5px; }
 .board .chip.ses.cum { border-color: var(--cum); background: var(--cum-soft); border-style: dotted; border-width: 2px; }
+.board .chip.ses.sorterr { border-color: var(--sorterr); background: var(--sorterr-soft); border-left-width: 6px; }
 .board .chip.test.stop { box-shadow: inset 0 0 0 2px var(--exam-ink); }
 .board .chip.ses.is-done .tx { text-decoration: line-through; opacity: 0.7; }
 .board .chip.ses.moved { border-style: double; border-width: 3px; }
@@ -371,6 +375,7 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; }
 .b-legend .lg-prep { border-color: var(--prep); background: var(--prep-soft); border-width: 2.5px; }
 .b-legend .lg-practice { border-color: var(--practice); background: var(--practice-soft); border-width: 2.5px; }
 .b-legend .lg-cum { border-color: var(--cum); background: var(--cum-soft); border-style: dotted; border-width: 2px; }
+.b-legend .lg-sorterr { border-color: var(--sorterr); background: var(--sorterr-soft); border-left-width: 5px; }
 .b-legend .lg-test { border-color: var(--exam); background: var(--exam); }
 .b-legend .lg-off { border-color: var(--line-strong); background: repeating-linear-gradient(135deg, var(--off) 0 3px, transparent 3px 6px); }
 .b-method { margin: 0; font-weight: 700; font-size: 0.9rem; }
